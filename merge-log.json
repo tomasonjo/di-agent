@@ -1,0 +1,359 @@
+[
+  {
+    "type": "Condition",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1071",
+      "name": "Corona Virus Disease 2019",
+      "rels": 0,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1105",
+        "name": "coronavirus disease 2019",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Condition",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1087",
+      "name": "Drug Induced Liver Injury",
+      "rels": 0,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1093",
+        "name": "drug-induced liver injury",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Condition",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1124",
+      "name": "HIDS/ MKD",
+      "rels": 0,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1091",
+        "name": "HIDS/MKD",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Condition",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:966",
+      "name": "non-small-cell lung cancer",
+      "rels": 4,
+      "passages": 5
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1048",
+        "name": "nonsmall cell lung cancer",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Condition",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:998",
+      "name": "postsurgical pain",
+      "rels": 0,
+      "passages": 6
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1011",
+        "name": "post-surgical pain",
+        "rels": 0,
+        "passages": 3
+      }
+    ]
+  },
+  {
+    "type": "Condition",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1026",
+      "name": "travelers' diarrhea",
+      "rels": 0,
+      "passages": 3
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1107",
+        "name": "traveler's diarrhea",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Drug",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:284",
+      "name": "cholera toxin B subunit",
+      "rels": 0,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:292",
+        "name": "cholera toxin B-subunit",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Drug",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:192",
+      "name": "dabigatran etexilate",
+      "rels": 3,
+      "passages": 2
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:163",
+        "name": "Dabigatran-etexilate",
+        "rels": 1,
+        "passages": 18
+      }
+    ]
+  },
+  {
+    "type": "Drug",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:278",
+      "name": "LSN03-016011/ A",
+      "rels": 0,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:246",
+        "name": "LSN03-016011/A",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Drug",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:167",
+      "name": "Super Poligrip Free",
+      "rels": 2,
+      "passages": 8
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:173",
+        "name": "Super Poligrip® Free",
+        "rels": 1,
+        "passages": 6
+      }
+    ]
+  },
+  {
+    "type": "Drug",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:147",
+      "name": "VLA1701",
+      "rels": 2,
+      "passages": 25
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:197",
+        "name": "VLA 1701",
+        "rels": 0,
+        "passages": 2
+      }
+    ]
+  },
+  {
+    "type": "Endpoint",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:837",
+      "name": "22-item Sino Nasal Outcome Test (SNOT-22)",
+      "rels": 0,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:843",
+        "name": "22-item Sinonasal Outcome Test (SNOT-22)",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Endpoint",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:877",
+      "name": "C-Peptide",
+      "rels": 1,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:880",
+        "name": "Cpeptide",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Endpoint",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:621",
+      "name": "Disease free survival (DFS)",
+      "rels": 2,
+      "passages": 4
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:520",
+        "name": "Disease-free survival (DFS)",
+        "rels": 1,
+        "passages": 2
+      }
+    ]
+  },
+  {
+    "type": "Endpoint",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:488",
+      "name": "FEV1",
+      "rels": 1,
+      "passages": 3
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:684",
+        "name": "FEV 1",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Endpoint",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:495",
+      "name": "Patient-reported outcomes",
+      "rels": 1,
+      "passages": 2
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:636",
+        "name": "Patient reported outcomes",
+        "rels": 0,
+        "passages": 2
+      }
+    ]
+  },
+  {
+    "type": "Endpoint",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:664",
+      "name": "RQLQ(S) +12",
+      "rels": 0,
+      "passages": 3
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:749",
+        "name": "RQLQ(S)+12",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Endpoint",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:642",
+      "name": "SNOT-22",
+      "rels": 0,
+      "passages": 2
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:674",
+        "name": "SNOT22",
+        "rels": 0,
+        "passages": 2
+      }
+    ]
+  },
+  {
+    "type": "Endpoint",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:422",
+      "name": "β -cell function as assessed by β -score",
+      "rels": 1,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:350",
+        "name": "β-cell function as assessed by β-score",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  },
+  {
+    "type": "Estimand",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1362",
+      "name": "treatmentregimen estimand",
+      "rels": 5,
+      "passages": 1
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:1357",
+        "name": "treatment-regimen estimand",
+        "rels": 3,
+        "passages": 5
+      }
+    ]
+  },
+  {
+    "type": "Organization",
+    "keep": {
+      "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:24",
+      "name": "GSKCH",
+      "rels": 1,
+      "passages": 11
+    },
+    "drop": [
+      {
+        "id": "4:e249344e-171b-4af4-8aa0-47ae557a0e74:53",
+        "name": "GSK CH",
+        "rels": 0,
+        "passages": 1
+      }
+    ]
+  }
+]

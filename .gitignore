@@ -1,0 +1,7 @@
+.env
+*.env
+Neo4j-*.txt
+__pycache__/
+*.tmp
+eval/
+agents/
