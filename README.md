@@ -2,7 +2,17 @@
 
 Turns a Neo4j graph produced by Document Intelligence into an [Aura Agent](https://neo4j.com/docs/aura/aura-agent/) that answers questions over the documents, then benchmarks it.
 
-The graph is expected to look like this:
+## How the graph is built
+
+1. **Document Intelligence builds the graph.** It reads the PDFs, including OCR for scanned pages, and writes one graph to Neo4j:
+   - **Documents and passages.** Each document is split into passages (chunks) linked in reading order. Every passage keeps its page, heading path, chunk type and caption, and has an embedding.
+   - **Entities.** Typed entities and the relationships between them are extracted from the passages. Each entity links back to the passages it came from.
+2. **`prepare_graph.py` adds what the agent's tools need** (step 1 below):
+   - **Full-text indexes** over passage text and over entity names plus aliases, for keyword search.
+   - **A vector index** over the passage embeddings, created if it is missing.
+   - **Merged duplicates.** Entities whose names are the same written differently are merged, keeping the other spellings as aliases.
+
+The resulting graph looks like this:
 
 ```
 (:__Entity__:<Type>)-[:__NODE_TO_CHUNK__]->(:__Chunk__)-[:__CHUNK_TO_DOCUMENT__]->(:__Document__)
@@ -62,36 +72,36 @@ If the embedding model isn't one Aura Agents supports, the agent gets no semanti
 
 ### 3. `evaluate.py`: benchmark agents against each other
 
-The script asks every question to every agent and scores each answer by the share of expected facts it contains. A question file is a JSON list of entries like this:
+The script asks every question to every agent, and an LLM judge (Claude Sonnet 5.5, `claude-sonnet-5-5`) grades each answer as it arrives. A question file is a JSON list of entries like this:
 
 ```json
 {"id": "sample-size", "kind": "passage",
  "q": "In protocol NCT05603754, what total sample size was planned?",
- "facts": ["\\b550\\b"], "forbid": ["optional regex marking an invented answer"]}
+ "facts": ["The planned total sample size is 550"],
+ "answer": "optional reference answer, written from the source",
+ "forbid": ["optional note on what an invented answer looks like"]}
 ```
 
-`facts` are case-insensitive regexes, checked against the database by hand. An answer that matches a `forbid` pattern scores 0.
-
-The report shows the score per question and per kind, and tokens and latency (median, mean, p90, max). It also compares every agent with the first on the same questions. Latency is the wall time of one `neo4j-cli aura agent invoke` call. It includes CLI overhead and doesn't count time spent waiting out rate limits.
-
-Runs can be resumed:
-
-- Each answer is saved to `--out` as soon as it's scored.
-- Running the same command again asks only the questions that are missing or failed. An agent redeployed with a new id is re-asked.
-- If Aura keeps returning rate-limit errors for longer than `--max-wait` minutes, the run stops and can be resumed later.
-- `--report <files...>` prints the report for saved results without asking anything.
-
-#### LLM judge
-
-`--judge <results file>` grades every saved answer with Claude Sonnet 5.5 (`claude-sonnet-5-5`), which reads the regex patterns as the facts they encode:
+`facts` are the key facts a correct answer must state, checked against the source by hand. The judge grades each answer:
 
 - **Per key fact:** correct, wrong (another value given, or the fact used in the wrong role) or missing.
 - **Wrong claims:** statements that contradict the key facts, such as a wrong count or an extra item in a list.
 - **Verdict:** correct, partial, incorrect or declined.
 
-The judge score is the share of key facts stated correctly. The report shows it next to the regex score, along with verdicts, wrong claims, and the answers where the two scores differ most.
+The score is the share of key facts stated correctly. A failed run scores 0, and an answer counts as fully correct when the verdict is correct.
 
-- Gradings are saved into the results file as they arrive, so a rerun grades only what is missing.
+The report shows the score per question and per kind, verdicts and wrong claims per agent, and tokens and latency (median, mean, p90, max). It also compares every agent with the first on the same questions. Latency is the wall time of one `neo4j-cli aura agent invoke` call. It includes CLI overhead and doesn't count time spent waiting out rate limits.
+
+Runs can be resumed:
+
+- Each answer is saved to `--out` as soon as it's graded.
+- Running the same command again asks only the questions that are missing or failed. An agent redeployed with a new id is re-asked.
+- If Aura keeps returning rate-limit errors for longer than `--max-wait` minutes, the run stops and can be resumed later.
+- `--report <files...>` prints the report for saved results without asking anything.
+- `--regrade <file>` grades saved answers that have no grading yet, for example after a judge error. A normal rerun does this too.
+
+#### Judge setup
+
 - Requests use structured output and server-side refusal fallback (`fallbacks: "default"`).
 - It needs `pip install anthropic` (2.x) and Claude API credentials: `ANTHROPIC_API_KEY` in the environment or in `.env`, or an `ant auth login` profile.
 - The client asks for gzip responses, because older Brotli packages (such as Anaconda's 1.0.9) can't decode the API's Brotli responses.
